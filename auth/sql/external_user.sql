@@ -1,0 +1,1 @@
+select user_id, 'external' as user_group from external_user where login ='$login' and password = '$password'

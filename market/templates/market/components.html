@@ -1,0 +1,50 @@
+{% macro render_filter() %}
+    <div>
+        <form id="filter-form">
+            <div class="select-category-container">
+                <label for="categories">Фильтр по категориям</label>
+                <div>
+                    <select id="categories" form="filter-form" name="category">
+                        <option value="all">Все</option>
+                        <option value="clothes">Одежда</option>
+                        <option value="food">Еда</option>
+                    </select>
+                </div>
+            </div>
+            <input type="submit" value="Применить" class="apply-filter-button">
+        </form>
+    </div>
+{% endmacro %}
+
+
+{% macro render_content(items) %}
+    <div class="wrapper box">
+        {% for item in items %}
+            <div class="item border border-primary border-4 rounded">
+                <div class="internal_item">
+                    <h1>{{ item["name"] }}</h1>
+                    <h6>{{ item["price"] }} руб</h6>
+                    <form action="" method="post" target="_self">
+                        <input type="hidden" name="prod_id" value="{{ item['prod_id'] }}">
+                        <input type="submit" class="btn-primary rounded" value="Купить">
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endmacro %}
+
+
+{% macro render_basket(items) %}
+    <div>
+        {% for _, item_data in items.items() %}
+            <div class="basket-item border border-primary border-4 rounded">
+                <div class="internal_item">
+                    <div><span>Название: </span>{{ item_data["name"] }}</div>
+                    <div><span>цена: </span>{{ item_data["price"] }} руб</div>
+                    <div><span>штук: </span>{{ item_data["amount"] }}</div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endmacro %}

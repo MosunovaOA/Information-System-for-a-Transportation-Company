@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="{{ url_for('static', filename='static.css') }}" rel="stylesheet" type="text/css"/>
+    <link href="{{ url_for('static', filename='bootstrap.css') }}" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div class="modal-dialog" style="width: 500px;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h3>Введите год и месяц, за которые хотите получить отчет</h3>
+            </div>
+        </div>
+        <form id="query" action="" method="post"></form>
+        <div class="modal-body">
+            {% if error %}
+                <h4 style="color: red">{{ error }}</h4>
+            {% endif %}
+            <label for="year" class="d-flex aligns-items-left">Год</label>
+            <input type="number" min="2000" max="2023" class="form-control" name="year" id="year" form="query">
+
+            <label for="month" class="d-flex aligns-items-left">Месяц</label>
+            <input type="number" min="1" max="12" class="form-control" name="month" id="month" form="query">
+        </div>
+        <div class="modal-footer">
+            <form action="/report" target="_self">
+                <button class="btn btn-outline-dark">Вернуться назад</button>
+            </form>
+            <input type="reset" class="btn btn-outline-danger" value="Очистить" form="query">
+            <input type="submit" class="btn btn-primary" value="Отправить" form="query">
+        </div>
+    </div>
+</div>
+</body>
+</html>

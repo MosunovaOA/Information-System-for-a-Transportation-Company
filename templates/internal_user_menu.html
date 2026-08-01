@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block internal_user %}
+    <div>
+        {% if 'blueprint_market' in access_list %}
+            <form action="{{ url_for('blueprint_market.market_index') }}" target="_self">
+                <button type="submit" class="btn btn-primary">Сделать заказ</button>
+            </form>
+        {% endif %}
+        {% if 'blueprint_report' in access_list %}
+            <form action="{{ url_for('blueprint_report.index') }}" target="_self">
+                <button type="submit" class="btn btn-primary" style="margin-top: 10px">Работа с отчетами</button>
+            </form>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,45 @@
+#filters {
+    padding: 16px;
+    max-height: 150px;
+}
+
+.select-category-container {
+    margin: 10px;
+}
+
+.apply-filter-button {
+    margin: 10px;
+    background-color: #00FF00;
+}
+
+.item {
+    width: 200px;
+    height: 180px;
+    background-color: #FFFFFF;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.basket-item {
+    width: 200px;
+    background-color: #FFFFFF;
+    margin: 10px;
+    /*padding: 10px;*/
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.internal_item {
+    text-align: center;
+}
+
+.wrapper {
+  display: grid;
+  grid-gap: 1px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  justify-items: center;
+  padding-bottom: 16px;
+}

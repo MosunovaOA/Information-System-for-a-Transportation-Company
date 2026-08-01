@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Base_menu</title>
+    <link href="static/main.css" rel="stylesheet" type="text/css">
+    <link href="{{ url_for('static', filename='bootstrap.css') }}" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<center>
+    <div class="modal-dialog">
+        <div class="modal-content" style="width: 700px">
+            <div class="modal-header">
+                <h2> Спасибо за покупку! </h2>
+            </div>
+            <div class="modal-body">
+                <h3> Номер заказа: №{{ order['order_id'] }} </h3>
+                <h3> Дата создания заказа: {{ order['order_date'] }} </h3>
+                <h3> Общая сумма заказа: {{ sum_price }} </h3>
+            </div>
+            <div class="modal-footer">
+                <form action="/" target="_self">
+                    <button type="submit" class="btn btn-outline-dark">Вернуться в меню</button>
+                </form>
+                <form action="/market" target="_self">
+                    <button type="submit" class="btn btn-success">Продолжить покупки</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</center>
+</body>
+</html>

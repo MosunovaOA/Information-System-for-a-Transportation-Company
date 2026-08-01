@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>supermarket</title>
+    <link href="{{ url_for('static', filename='static.css') }}" rel="stylesheet" type="text/css"/>
+    <link href="{{ url_for('static', filename='bootstrap.css') }}" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div class="modal-dialog" style="width: 500px">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Отчет проданных продуктов за {{ date }}</h2>
+        </div>
+        <div class="modal-body">
+            {% if reports %}
+                <table class="table  table-hover">
+                    <thead>
+                    <tr>
+                        {% for key in reports[0].keys() %}
+                            <th scope="col">{{ key }}</th>
+                        {% endfor %}
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for report in reports %}
+                        <tr>
+                            {% for key in report.keys() %}
+                                <td>{{ report[key] }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <h1>Отчетов нет</h1>
+            {% endif %}
+        </div>
+        <div class="modal-footer">
+            <form action="/report/view/all">
+                <button class="btn btn-outline-dark">Вернуться назад</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

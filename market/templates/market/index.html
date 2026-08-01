@@ -1,0 +1,43 @@
+{% extends 'market/base.html' %}
+{% block index %}
+
+    {% import 'market/components.html' as components %}
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-7">
+                {% if not items %}
+                    <h1>Нет товаров по вашим требованиям</h1>
+                {% else %}
+                    {{ components.render_content(items=items) }}
+                {% endif %}
+            </div>
+            <div class="col-md-3">
+                <center>
+                    {% if basket_items %}
+                        {{ components.render_basket(items=basket_items) }}
+                    {% else %}
+                        <p>Ваша корзина пуста</p>
+                    {% endif %}
+                </center>
+            </div>
+            <div class="col-md-2">
+                <div style="margin-top: 10px">
+                    <form action="{{ url_for('blueprint_market.buy_basket') }}" target="_self">
+                        <button class="btn btn-success">Купить</button>
+                    </form>
+                </div>
+                <div style="margin-top: 10px">
+                    <form action="{{ url_for('blueprint_market.clear_basket') }}" target="_self">
+                        <button class="btn btn-danger">Очистить корзину</button>
+                    </form>
+                </div>
+                <div style="margin-top: 10px">
+                    <form action="/">
+                        <button class="btn btn-outline-dark">Вернуться в меню</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
